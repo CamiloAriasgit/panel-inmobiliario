@@ -104,3 +104,153 @@ export function getTopProperties(
     .sort((a, b) => b.count - a.count)
     .slice(0, limit);
 }
+
+// ---------------------------------------------------------------
+// Desglose mensual por propiedad (gráfica de leads por mes)
+// ---------------------------------------------------------------
+
+export type BreakdownLead = {
+  created_at: string;
+  property_id: string | null;
+  property_title: string;
+  properties: {
+    title: string;
+    images: string[] | null;
+    price: number;
+    listing_type: "venta" | "renta";
+  } | null;
+};
+
+export type LeadSegment = {
+  id: string; // id de la propiedad, "deleted" u "others-AAAA-MM"
+  kind: "property" | "deleted" | "others";
+  title: string;
+  image: string | null;
+  price: number | null;
+  listingType: "venta" | "renta" | null;
+  monthCount: number; // leads de este mes
+  totalCount: number | null; // leads en toda su historia
+  mergedCount: number; // cuántas propiedades agrupa "others"; 0 en el resto
+};
+
+export type MonthlyBreakdown = {
+  key: string;
+  label: string;
+  longLabel: string;
+  count: number;
+  segments: LeadSegment[]; // de mayor a menor número de leads
+};
+
+type PropertyInfo = {
+  title: string;
+  image: string | null;
+  price: number | null;
+  listingType: "venta" | "renta" | null;
+};
+
+const DELETED_ID = "deleted";
+
+const longMonthFormatter = new Intl.DateTimeFormat("es-CO", {
+  timeZone: "UTC",
+  month: "long",
+});
+
+function getLongMonthLabel(monthKey: string): string {
+  const [year, month] = monthKey.split("-").map(Number);
+  // Ancla al día 15 al mediodía UTC: solo interesa el nombre del mes.
+  return longMonthFormatter.format(new Date(Date.UTC(year, month - 1, 15, 12)));
+}
+
+export function getMonthlyLeadBreakdown(
+  leads: BreakdownLead[],
+  monthsBack = 6,
+  topPerMonth = 4
+): MonthlyBreakdown[] {
+  const months = getMonthlyLeadCounts(leads, monthsBack);
+
+  const infoById = new Map<string, PropertyInfo>();
+  const totalById = new Map<string, number>();
+  const countsByMonth = new Map<string, Map<string, number>>();
+
+  for (const lead of leads) {
+    const id = lead.property_id ?? DELETED_ID;
+
+    totalById.set(id, (totalById.get(id) ?? 0) + 1);
+
+    if (!infoById.has(id)) {
+      infoById.set(
+        id,
+        lead.properties
+          ? {
+              title: lead.properties.title,
+              image: lead.properties.images?.[0] ?? null,
+              price: lead.properties.price,
+              listingType: lead.properties.listing_type,
+            }
+          : {
+              title: lead.property_id ? lead.property_title : "Propiedades eliminadas",
+              image: null,
+              price: null,
+              listingType: null,
+            }
+      );
+    }
+
+    const monthKey = getLeadMonthKey(lead.created_at);
+    const monthCounts = countsByMonth.get(monthKey) ?? new Map<string, number>();
+    monthCounts.set(id, (monthCounts.get(id) ?? 0) + 1);
+    countsByMonth.set(monthKey, monthCounts);
+  }
+
+  return months.map((month) => {
+    const entries = Array.from(countsByMonth.get(month.key)?.entries() ?? []).sort(
+      (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
+    );
+
+    // "Otras" solo agrupa desde 2 propiedades: si sobra una sola, se muestra
+    // completa en vez de convertirla en "Otras 1".
+    const visibleCount =
+      entries.length === topPerMonth + 1
+        ? entries.length
+        : Math.min(entries.length, topPerMonth);
+    const visible = entries.slice(0, visibleCount);
+    const rest = entries.slice(visibleCount);
+
+    const segments = visible.map(([id, monthCount]): LeadSegment => {
+      const info = infoById.get(id)!;
+      return {
+        id,
+        kind: id === DELETED_ID ? "deleted" : "property",
+        title: info.title,
+        image: info.image,
+        price: info.price,
+        listingType: info.listingType,
+        monthCount,
+        totalCount: totalById.get(id) ?? monthCount,
+        mergedCount: 0,
+      };
+    });
+
+    if (rest.length > 0) {
+      segments.push({
+        id: `others-${month.key}`,
+        kind: "others",
+        title: `Otras ${rest.length} propiedades`,
+        image: null,
+        price: null,
+        listingType: null,
+        monthCount: rest.reduce((sum, [, count]) => sum + count, 0),
+        totalCount: null,
+        mergedCount: rest.length,
+      });
+    }
+
+    return {
+      key: month.key,
+      label: month.label,
+      longLabel: getLongMonthLabel(month.key),
+      count: month.count,
+      segments,
+    };
+  });
+}

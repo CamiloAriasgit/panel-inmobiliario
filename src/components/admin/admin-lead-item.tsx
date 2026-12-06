@@ -8,16 +8,16 @@ type LeadListItem = {
   name: string;
   phone: string;
   country_code: string;
+  property_title: string;
   properties: { title: string; images: string[] | null } | null;
 };
 
 export function AdminLeadItem({ lead }: { lead: LeadListItem }) {
-  const propertyTitle = lead.properties?.title ?? "Propiedad eliminada";
-  const coverImage = lead.properties?.images?.[0] ?? "/placeholder-property.jpg";
-
-  const message = lead.properties
-    ? `Hola ${lead.name}, te escribo por tu interés en la propiedad "${lead.properties.title}".`
-    : `Hola ${lead.name}.`;
+  const isPropertyDeleted = !lead.properties;
+  // Si la propiedad sigue existiendo se muestra su título actual (puede
+  // haberlo editado después); si no, el que tenía cuando llegó el contacto.
+  const propertyTitle = lead.properties?.title ?? lead.property_title; const coverImage = lead.properties?.images?.[0] ?? "/placeholder-property.jpg";
+  const message = `Hola ${lead.name}, te escribo por tu interés en la propiedad "${propertyTitle}".`;
   const whatsappHref = `https://wa.me/${lead.phone}?text=${encodeURIComponent(message)}`;
 
   return (
@@ -29,7 +29,7 @@ export function AdminLeadItem({ lead }: { lead: LeadListItem }) {
         <div className="min-w-0">
           <p className="font-medium text-neutral-900">{lead.name}</p>
           <p className="line-clamp-1 max-w-[220px] text-sm text-neutral-500">
-            {propertyTitle}
+            {isPropertyDeleted ? `Eliminada · ${propertyTitle}` : propertyTitle}
           </p>
         </div>
       </div>

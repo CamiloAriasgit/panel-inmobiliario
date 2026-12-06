@@ -24,8 +24,7 @@ export default async function AdminDashboardPage() {
         .gte("created_at", getCurrentMonthStartISO()),
       supabase
         .from("leads")
-        .select("id, name, phone, country_code, created_at, properties(title, images)")
-        .order("created_at", { ascending: false })
+        .select("id, name, phone, country_code, created_at, property_title, properties(title, images)")        .order("created_at", { ascending: false })
         .limit(5),
     ]);
 

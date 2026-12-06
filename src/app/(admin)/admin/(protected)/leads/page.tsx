@@ -1,11 +1,12 @@
 import { createClient } from "@/lib/supabase/server";
 import { groupByDay } from "@/lib/utils/group-by-day";
-import { getTopProperties } from "@/lib/utils/lead-stats";
+import { getMonthlyLeadBreakdown, getTopProperties } from "@/lib/utils/lead-stats";
 import { AdminListHeader } from "@/components/admin/admin-list-header";
 import { AdminLeadItem } from "@/components/admin/admin-lead-item";
 import { LeadsMonthlyChart } from "@/components/admin/leads-monthly-chart";
 import { TopPropertiesCard } from "@/components/admin/top-properties-card";
 import { AdminViewToggle } from "@/components/admin/admin-view-toggle";
+
 type SearchParams = { tab?: string };
 
 export default async function AdminLeadsPage({
@@ -20,12 +21,15 @@ export default async function AdminLeadsPage({
 
   const { data: leads } = await supabase
     .from("leads")
-    .select("id, name, phone, country_code, created_at, property_id, properties(title, images)")
+    .select(
+      "id, name, phone, country_code, created_at, property_id, property_title, properties(title, images, price, listing_type)"
+    )
     .order("created_at", { ascending: false });
 
   const allLeads = leads ?? [];
   const groups = groupByDay(allLeads);
   const topProperties = getTopProperties(allLeads);
+  const months = getMonthlyLeadBreakdown(allLeads);
 
   return (
     <div>
@@ -38,12 +42,12 @@ export default async function AdminLeadsPage({
         <div
           className={`${tab === "stats" ? "flex" : "hidden"} min-h-0 flex-col gap-4 lg:flex`}
         >
-          <LeadsMonthlyChart leads={allLeads} fill />
+          <LeadsMonthlyChart months={months} fill />
           <TopPropertiesCard properties={topProperties} />
         </div>
 
         <div className={`${tab === "list" ? "block" : "hidden"} min-h-0 lg:block`}>
-          <div className="h-full space-y-6 lg:bg-gray-200 overflow-y-auto lg:p-5 lg:px-2 scrollbar-hide lg:rounded-4xl">
+          <div className="h-full space-y-6 overflow-y-auto scrollbar-hide lg:rounded-3xl lg:bg-gray-200 lg:p-5 lg:px-2">
             {groups.length === 0 ? (
               <p className="text-sm text-neutral-500">Aún no has recibido leads.</p>
             ) : (

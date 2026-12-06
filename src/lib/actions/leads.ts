@@ -47,7 +47,7 @@ export async function createLead(
 
   const supabase = createServiceClient();
 
-    const { data: property, error: propertyError } = await supabase
+  const { data: property, error: propertyError } = await supabase
     .from("properties")
     .select("id, title, slug, agency_id, agencies(whatsapp_number)")
     .eq("id", input.propertyId)
@@ -62,6 +62,7 @@ export async function createLead(
   const { error: insertError } = await supabase.from("leads").insert({
     agency_id: input.agencyId,
     property_id: input.propertyId,
+    property_title: property.title,
     name,
     phone: fullPhoneDigits,
     country_code: country.iso,
