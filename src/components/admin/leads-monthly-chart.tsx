@@ -101,7 +101,7 @@ export function LeadsMonthlyChart({
   return (
     <div
       ref={containerRef}
-      className={`rounded-3xl bg-gray-200 p-5 ${fill ? "flex min-h-100 flex-1 flex-col" : ""}`}
+      className={`rounded-3xl lg:bg-gray-200 lg:p-5 ${fill ? "flex min-h-100 flex-1 flex-col" : ""}`}
     >
       <h2 className="mb-4 text-neutral-900">Leads por mes</h2>
 
