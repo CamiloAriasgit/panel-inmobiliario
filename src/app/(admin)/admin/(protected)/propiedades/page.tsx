@@ -33,7 +33,7 @@ export default async function AdminPropertiesPage({
   const [{ data: properties }, { data: leads }] = await Promise.all([
     supabase
       .from("properties")
-      .select("id, title, price, listing_type, property_type, status, click_count, images")
+      .select("id, title, slug, price, listing_type, property_type, status, click_count, images")
       .order("created_at", { ascending: false }),
     supabase.from("leads").select("property_id"),
   ]);
@@ -116,7 +116,7 @@ export default async function AdminPropertiesPage({
               Aún no has agregado ninguna propiedad.
             </p>
           ) : (
-            <div className="space-y-2 xl:grid xl:grid-cols-2 xl:gap-2 xl:space-y-0">
+            <div className="grid grid-cols-2 gap-2 2xl:grid-cols-4">
               {allProperties.map((property) => (
                 <AdminPropertyItem key={property.id} property={property} />
               ))}

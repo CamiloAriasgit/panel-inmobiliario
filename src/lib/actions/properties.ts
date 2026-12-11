@@ -154,3 +154,23 @@ export async function updateProperty(
   revalidatePath(`/admin/propiedades/${propertyId}`);
   return { success: true };
 }
+
+export async function setPropertyStatus(
+  propertyId: string,
+  status: "draft" | "published" | "archived"
+): Promise<{ success: boolean; error?: string }> {
+  const supabase = await createClient();
+
+  // RLS limita el cambio a propiedades de la agencia del admin autenticado.
+  const { error } = await supabase
+    .from("properties")
+    .update({ status, updated_at: new Date().toISOString() })
+    .eq("id", propertyId);
+
+  if (error) {
+    return { success: false, error: "No se pudo cambiar el estado." };
+  }
+
+  revalidatePath("/admin/propiedades");
+  return { success: true };
+}
