@@ -136,7 +136,7 @@ export function AdminPropertyItem({ property }: { property: PropertyListItem }) 
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-700/75 via-black/15 to-transparent"
         />
 
         {/* Toda la card abre la edición. Va por debajo (z-10) de todo lo que

@@ -79,49 +79,28 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="h-svh overflow-hidden bg-gray-200 p-3 flex items-center justify-center">
-      <div className="grid w-full max-w-4xl h-full grid-rows-[1fr_auto] gap-3 overflow-hidden">
+    <main className="h-svh w-ful max-w-4xl overflow-hidden bg-gray-200 p-4">
+      <div className="relative h-full w-full overflow-hidden rounded-3xl">
+        <Image
+          src="/sky-login-bg.png"
+          alt="Login background"
+          fill
+          priority
+          className="object-cover object-top"
+        />
 
-        <div className="relative min-h-0 overflow-hidden rounded-3xl">
-          <Image
-            src="/sky-login-bg.png"
-            alt="Login background"
-            fill
-            priority
-            className="object-cover object-top"
-          />
-
-          <div className="absolute inset-x-3 top-3 flex justify-end">
-            <Link
-              href="/"
-              className="flex items-center gap-1.5 rounded-full bg-neutral-900 py-2 pl-3.5 pr-3 text-xs text-white backdrop-blur-md transition hover:bg-neutral-800"
-            >
-              Ver mi portal
-              <ArrowUpRight size={14} />
-            </Link>
-          </div>
-
-          <a
-            href={getSupportWhatsappUrl(
-              `Hola, no puedo ingresar al panel de ${brandConfig.name}.`
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-2xl bg-neutral-900 p-3 text-white backdrop-blur-md transition hover:bg-neutral-800"
+        <div className="absolute inset-x-3 top-3 z-10 flex justify-end">
+          <Link
+            href="/"
+            className="flex items-center gap-1.5 rounded-full bg-neutral-900 py-2 pl-3.5 pr-3 text-xs text-white backdrop-blur-md transition hover:bg-neutral-800"
           >
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/5">
-              <Headset size={16} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-sm">¿Problemas para ingresar?</span>
-              <span className="block text-xs text-white/70">Escríbenos por WhatsApp</span>
-            </span>
-            <ArrowUpRight size={16} className="shrink-0 text-white/70" />
-          </a>
+            Ver mi portal
+            <ArrowUpRight size={14} />
+          </Link>
         </div>
 
-        <div className="flex items-center justify-center rounded-3xl bg-white p-6 sm:p-8">
-          <div className="w-full max-w-sm">
+        <div className="relative z-10 flex h-full w-full flex-col items-center justify-center p-4">
+          <div className="w-full max-w-sm rounded-3xl bg-white/50 p-6 sm:p-8">
             <div className="mb-5 flex items-center gap-3">
               <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[var(--color-primary)]/30 via-[var(--color-primary)]/60 to-[var(--color-primary)] text-white shadow-inner shadow-[var(--color-primary)]">
                 <User size={16} />
@@ -130,7 +109,7 @@ export default function AdminLoginPage() {
                 <h1 className="truncate font-semibold leading-tight text-gray-900">
                   {brandConfig.name}
                 </h1>
-                <span className="mt-0.5 inline-block rounded-full bg-[var(--color-primary)]/10 px-2 py-0.5 text-[11px] font-medium text-[var(--color-primary)]">
+                <span className="mt-0.5 inline-block rounded-full bg-white/40 px-2 py-0.5 text-[11px] font-medium text-[var(--color-primary)]">
                   Admin
                 </span>
               </div>
@@ -159,7 +138,7 @@ export default function AdminLoginPage() {
               <button
                 type="submit"
                 disabled={isPending}
-                className="w-full rounded-full bg-[var(--color-primary)] py-2.5 text-sm font-medium text-white transition-opacity disabled:opacity-60"
+                className="w-full rounded-xl bg-neutral-800 py-2.5 text-sm font-medium text-white transition-opacity disabled:opacity-60"
               >
                 {isPending ? "Ingresando..." : "Ingresar"}
               </button>
@@ -167,6 +146,23 @@ export default function AdminLoginPage() {
           </div>
         </div>
 
+        <a
+          href={getSupportWhatsappUrl(
+            `Hola, no puedo ingresar al panel de ${brandConfig.name}.`
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute inset-x-3 bottom-3 z-10 flex items-center gap-3 rounded-2xl bg-neutral-900 p-3 text-white backdrop-blur-md transition hover:bg-neutral-800"
+        >
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/5">
+            <Headset size={16} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm">¿Problemas para ingresar?</span>
+            <span className="block text-xs text-white/70">Escríbenos por WhatsApp</span>
+          </span>
+          <ArrowUpRight size={16} className="shrink-0 text-white/70" />
+        </a>
       </div>
     </main>
   );
