@@ -33,7 +33,7 @@ function FloatingInput({
         onChange={(event) => onChange(event.target.value)}
         autoComplete={autoComplete}
         placeholder=" "
-        className="peer w-full rounded-xl border border-white/40 bg-white/40 px-3.5 pb-1.5 pt-5 text-sm text-gray-900 backdrop-blur-md transition focus:border-white/70 focus:bg-white/60 focus:outline-none"
+        className="peer w-full rounded-xl border border-white/0 bg-white/30 px-3.5 pb-1.5 pt-5 text-sm text-neutral-100 backdrop-blur-md transition focus:border-white/70 focus:bg-white/60 focus:outline-none"
       />
       <label
         htmlFor={id}
@@ -79,11 +79,11 @@ export default function AdminLoginPage() {
 
   return (
     <main className="flex h-svh w-full overflow-hidden bg-gray-200 p-4 md:justify-center">
-      <div className="relative h-full w-full overflow-hidden rounded-3xl bg-gradient-to-br from-[#3a8eba] via-[#65aece] to-[#9cd1e3]">
+      <div className="relative h-full w-full overflow-hidden rounded-3xl bg-gradient-to-br from-[#283d68] via-[#3a5487] to-[#5879b0]">
         <div className="absolute inset-x-3 top-3 z-10 flex justify-end">
           <Link
             href="/"
-            className="flex items-center gap-1.5 rounded-full border border-white/40 bg-white/30 py-2 pl-3.5 pr-3 text-xs font-medium text-gray-900 shadow-sm backdrop-blur-md transition hover:bg-white/50"
+            className="flex items-center gap-1.5 rounded-full border border-white/12 bg-white/10 py-2 pl-3.5 pr-3 text-xs text-gray-100 shadow-sm backdrop-blur-md transition hover:bg-white/50"
           >
             Ver mi portal
             <ArrowUpRight size={14} />
@@ -91,16 +91,16 @@ export default function AdminLoginPage() {
         </div>
 
         <div className="relative z-10 flex h-full w-full flex-col items-center justify-center p-4">
-          <div className="w-full max-w-sm rounded-3xl border border-white/40 bg-white/30 p-6 shadow-lg backdrop-blur-xl sm:p-8">
+          <div className="w-full max-w-sm rounded-3xl border border-white/12 bg-white/10 p-6 shadow-lg backdrop-blur-xl sm:p-8">
             <div className="mb-5 flex items-center gap-3">
               <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[var(--color-primary)]/30 via-[var(--color-primary)]/60 to-[var(--color-primary)] text-white shadow-inner shadow-[var(--color-primary)]">
                 <User size={16} />
               </div>
               <div className="min-w-0">
-                <h1 className="truncate font-semibold leading-tight text-gray-900">
+                <h1 className="truncate font-light leading-tight text-neutral-100">
                   {brandConfig.name}
                 </h1>
-                <span className="mt-0.5 inline-block rounded-full border border-white/40 bg-white/40 px-2 py-0.5 text-[11px] font-medium text-[var(--color-primary)] backdrop-blur-sm">
+                <span className="mt-0.5 inline-block rounded-full border border-white/12 bg-white/10 px-2 py-0.5 text-[11px] font-medium text-neutral-100/70 backdrop-blur-sm">
                   Admin
                 </span>
               </div>
@@ -143,16 +143,16 @@ export default function AdminLoginPage() {
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute inset-x-3 bottom-3 z-10 flex items-center gap-3 rounded-2xl border border-white/40 bg-white/30 p-3 text-gray-900 shadow-sm backdrop-blur-md transition hover:bg-white/50"
+          className="absolute inset-x-3 bottom-3 z-10 flex items-center gap-3 rounded-2xl border border-white/12 bg-white/10 p-3 text-gray-900 shadow-sm backdrop-blur-md transition hover:bg-white/50"
         >
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/40 text-gray-900">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-neutral-100">
             <Headset size={16} />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-sm font-medium">¿Problemas para ingresar?</span>
-            <span className="block text-xs text-gray-700">Escríbenos por WhatsApp</span>
+            <span className="block text-sm text-neutral-100">¿Problemas para ingresar?</span>
+            <span className="block text-xs text-neutral-100/60">Escríbenos por WhatsApp</span>
           </span>
-          <ArrowUpRight size={16} className="shrink-0 text-gray-700" />
+          <ArrowUpRight size={16} className="shrink-0 text-neutral-100" />
         </a>
       </div>
     </main>
